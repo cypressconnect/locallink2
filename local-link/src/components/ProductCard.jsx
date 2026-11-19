@@ -36,8 +36,8 @@ export default function ProductCard({
       </div>
 
       {showLeadButton && (
-        <Link to={`/lead/${product.businessId}`} className="btn min-w-0 w-full">
-          Send Lead
+        <Link to={`/request/${product.businessId}`} className="btn min-w-0 w-full">
+          Send Request
         </Link>
       )}
 

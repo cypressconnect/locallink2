@@ -44,7 +44,7 @@ export default function Marketplace() {
         <div className="flex flex-col gap-1">
           <div className="text-fluid-0 font-bold text-accent">Your Local Marketplace</div>
           <h1 className="section-heading text-accent">Online Marketplace</h1>
-          <p>Browse products from student businesses and send a lead to the ones you like.</p>
+          <p>Browse products from student businesses and send a request to the ones you like.</p>
         </div>
 
         {/* Search and filters */}
@@ -125,7 +125,7 @@ export default function Marketplace() {
           <p>
             A Verified badge means Local Link has checked the student&apos;s school email
             and identity. Your contact details only reach a business when you send it a
-            lead.
+            request.
           </p>
         </div>
       </div>
@@ -140,8 +140,8 @@ function TopicChip({ label, icon, active, onClick }) {
       onClick={onClick}
       className={`flex cursor-pointer items-center gap-2 border px-4 py-2 transition-colors duration-200 ${
         active
-          ? 'border-accent bg-accent text-white'
-          : 'border-ink bg-white text-ink hover:text-coral'
+          ? 'border-accent bg-accent text-on-accent'
+          : 'border-ink bg-paper text-ink hover:text-coral'
       }`}
     >
       {icon && <img src={icon} alt="" width="125" height="125" className="h-5 w-5" />}

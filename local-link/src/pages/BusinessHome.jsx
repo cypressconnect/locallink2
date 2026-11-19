@@ -153,7 +153,7 @@ function NewBusinessForm({ onSubmit, onCancel }) {
     <form onSubmit={handleSubmit} className="card flex flex-col gap-fluid-2">
       <h2 className="text-fluid-1 font-bold text-accent">Add a new business</h2>
       <input
-        className="field bg-white"
+        className="field bg-paper"
         name="name"
         value={form.name}
         onChange={updateField}
@@ -161,7 +161,7 @@ function NewBusinessForm({ onSubmit, onCancel }) {
         required
       />
       <select
-        className="field bg-white"
+        className="field bg-paper"
         name="topicId"
         value={form.topicId}
         onChange={updateField}
@@ -174,7 +174,7 @@ function NewBusinessForm({ onSubmit, onCancel }) {
         ))}
       </select>
       <textarea
-        className="field bg-white"
+        className="field bg-paper"
         name="description"
         rows="3"
         value={form.description}
@@ -245,7 +245,7 @@ function DescriptionCard({ business, onSave }) {
       {editing ? (
         <form onSubmit={handleSave} className="flex flex-col gap-fluid-2">
           <textarea
-            className="field bg-white"
+            className="field bg-paper"
             rows="4"
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
@@ -415,7 +415,7 @@ function ProductsSection({ business, onAdd, onRemove, onChangePhoto }) {
         <form onSubmit={handleSubmit} className="card flex flex-col gap-fluid-2">
           <h3 className="text-fluid-1 font-bold text-accent">Add a product to the marketplace</h3>
           <input
-            className="field bg-white"
+            className="field bg-paper"
             name="name"
             value={form.name}
             onChange={updateField}
@@ -423,7 +423,7 @@ function ProductsSection({ business, onAdd, onRemove, onChangePhoto }) {
             required
           />
           <input
-            className="field bg-white"
+            className="field bg-paper"
             name="price"
             value={form.price}
             onChange={updateField}
@@ -431,7 +431,7 @@ function ProductsSection({ business, onAdd, onRemove, onChangePhoto }) {
             required
           />
           <textarea
-            className="field bg-white"
+            className="field bg-paper"
             name="description"
             rows="3"
             value={form.description}
@@ -442,7 +442,7 @@ function ProductsSection({ business, onAdd, onRemove, onChangePhoto }) {
           <label className="flex flex-col gap-2">
             <span>Topic</span>
             <select
-              className="field bg-white"
+              className="field bg-paper"
               name="topicId"
               value={form.topicId}
               onChange={updateField}
@@ -550,11 +550,11 @@ function LeadsCard() {
   return (
     <div className="card flex flex-col gap-fluid-2 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex flex-col gap-1">
-        <h2 className="text-fluid-1 font-bold text-accent">Leads</h2>
+        <h2 className="text-fluid-1 font-bold text-accent">Requests</h2>
         <p>See the customers who sent this business their details, then contact them yourself.</p>
       </div>
-      <Link to="/leads" className="btn-dark shrink-0">
-        View leads
+      <Link to="/requests" className="btn-dark shrink-0">
+        View requests
       </Link>
     </div>
   )
@@ -567,8 +567,8 @@ function Chip({ label, active, onClick }) {
       onClick={onClick}
       className={`cursor-pointer border px-4 py-2 transition-colors duration-200 ${
         active
-          ? 'border-accent bg-accent text-white'
-          : 'border-ink bg-white text-ink hover:text-coral'
+          ? 'border-accent bg-accent text-on-accent'
+          : 'border-ink bg-paper text-ink hover:text-coral'
       }`}
     >
       {label}

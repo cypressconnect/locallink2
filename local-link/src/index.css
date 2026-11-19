@@ -9,14 +9,22 @@
   src: url("/assets/epilogue.ttf") format("truetype");
 }
 
-/* Design tokens taken from the original Local Link stylesheet. */
+/* dark: utilities follow the .dark class the theme toggle puts on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens, based on the original Local Link stylesheet with a brighter
+ * palette. Colors are swapped for dark mode in the .dark block below. */
 @theme {
   --font-sans: "Epilogue", sans-serif;
 
-  --color-accent: #5f9ea0;          /* cadet blue - headings, links, primary button */
-  --color-ink: rgb(45 45 45);       /* body text */
-  --color-muted: rgb(243 243 243);  /* cards and input fields */
-  --color-coral: rgb(255 98 80);    /* link hover */
+  --color-accent: #0e8a8c;          /* teal - headings, links, primary button */
+  --color-on-accent: #ffffff;       /* text on accent and coral fills */
+  --color-ink: #1d2b30;             /* body text */
+  --color-surface: #f6fbfa;         /* page background */
+  --color-paper: #ffffff;           /* fields and buttons that sit on cards */
+  --color-muted: #e2f3f0;           /* cards and input fields */
+  --color-coral: #ff5a3c;           /* link hover, highlights */
+  --color-sun: #ffb020;             /* warm highlight */
 
   /* Fluid type scale */
   --text-fluid-0: clamp(0.75rem, 2vw, 1rem);
@@ -35,10 +43,23 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+    --color-accent: #3fc9c4;
+    --color-on-accent: #0b1719;
+    --color-ink: #e4efed;
+    --color-surface: #0d181b;
+    --color-paper: #132428;
+    --color-muted: #1a3035;
+    --color-coral: #ff7b5e;
+    --color-sun: #ffc24d;
   }
 
   body {
-    @apply bg-white text-ink font-sans;
+    @apply bg-surface text-ink font-sans transition-colors duration-200;
     font-size: 17px;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
@@ -75,15 +96,15 @@
 
   /* Filled accent button, square corners and a hairline border. */
   .btn {
-    @apply inline-block min-w-[200px] border border-black bg-accent px-5 py-4
-           text-center text-white no-underline transition-opacity duration-200
+    @apply inline-block min-w-[200px] border border-ink bg-accent px-5 py-4
+           text-center text-on-accent no-underline transition-opacity duration-200
            hover:opacity-90;
   }
 
   /* Dark variant used for form submits. */
   .btn-dark {
     @apply inline-block min-w-[200px] border border-ink bg-ink px-5 py-4
-           text-center text-white no-underline transition-opacity duration-200
+           text-center text-surface no-underline transition-opacity duration-200
            hover:opacity-90;
   }
 
@@ -93,6 +114,21 @@
   }
 
   .card {
-    @apply bg-muted p-fluid-4;
+    @apply border-t-4 border-accent bg-muted p-fluid-4;
+  }
+
+  /* Soft teal-to-coral wash behind the home page hero. */
+  .hero {
+    background: linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--color-accent) 22%, transparent),
+      transparent 55%,
+      color-mix(in oklab, var(--color-coral) 18%, transparent)
+    );
+  }
+
+  /* Footer band. */
+  .band {
+    @apply border-t-4 border-accent bg-muted;
   }
 }

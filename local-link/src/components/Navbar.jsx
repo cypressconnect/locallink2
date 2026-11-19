@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useAuth } from '../auth.jsx'
+import ThemeToggle from './ThemeToggle.jsx'
 import { countUnreadViews, LEAD_MESSAGES_READ } from '../data/leadStore.js'
 
 export default function Navbar() {
@@ -30,19 +31,19 @@ export default function Navbar() {
             <NavLink to="/business" className="nav-link">
               My Business
             </NavLink>
-            <NavLink to="/leads" className="nav-link">
-              Leads
+            <NavLink to="/requests" className="nav-link">
+              Requests
             </NavLink>
           </>
         )}
 
         {user?.accountType === 'customer' && (
-          <NavLink to="/my-leads" className="nav-link">
-            My Leads
+          <NavLink to="/my-requests" className="nav-link">
+            My Requests
             {unread > 0 && (
               <span
-                title={`${unread} ${unread === 1 ? 'business has' : 'businesses have'} viewed your lead`}
-                className="ml-2 inline-block bg-coral px-2 text-[12px] font-bold text-white"
+                title={`${unread} ${unread === 1 ? 'business has' : 'businesses have'} viewed your request`}
+                className="ml-2 inline-block bg-coral px-2 text-[12px] font-bold text-on-accent"
               >
                 {unread}
               </span>
@@ -62,13 +63,15 @@ export default function Navbar() {
             Login/Signup
           </NavLink>
         )}
+
+        <ThemeToggle />
       </div>
     </nav>
   )
 }
 
-/* How many of a customer's leads have been viewed since they last checked.
- * Re-checked on every page change, and cleared once My Leads marks them read. */
+/* How many of a customer's requests have been viewed since they last checked.
+ * Re-checked on every page change, and cleared once My Requests marks them read. */
 function useUnreadViews(user) {
   const [unread, setUnread] = useState(0)
   const { pathname } = useLocation()

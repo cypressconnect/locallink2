@@ -15,9 +15,9 @@ export default function Footer() {
   }
 
   return (
-    <footer id="contact" className="section">
+    <footer id="contact" className="section band mt-fluid-5">
       <div className="shell flex flex-col gap-fluid-2">
-        <h2 className="section-heading">Contact Us</h2>
+        <h2 className="section-heading text-accent">Contact Us</h2>
 
         <div className="grid gap-fluid-2 md:grid-cols-[1.5fr_1fr]">
           <div className="flex flex-col gap-fluid-4">
@@ -35,8 +35,8 @@ export default function Footer() {
 
           <form onSubmit={handleSubmit} className="flex flex-col gap-fluid-4">
             <div className="flex flex-col gap-fluid-2">
-              <input className="field" name="name" placeholder="Name" required />
-              <input className="field" name="email" type="email" placeholder="Email" required />
+              <input className="field bg-paper" name="name" placeholder="Name" required />
+              <input className="field bg-paper" name="email" type="email" placeholder="Email" required />
             </div>
             <button type="submit" className="btn-dark self-start">
               {sent ? 'Thanks — we got it' : 'Submit'}

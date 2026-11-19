@@ -6,7 +6,7 @@ import { VerifiedBadge } from '../components/ProductCard.jsx'
 
 /*
  * A customer sends their name, email and phone to one business. Sending a
- * lead is free for now; the business contacts the customer itself.
+ * request is free for now; the business contacts the customer itself.
  */
 export default function SendLead() {
   const { businessId } = useParams()
@@ -20,7 +20,7 @@ export default function SendLead() {
       .catch((err) => setLoadError(err.message))
   }, [businessId])
 
-  if (loadError) return <Message title="Send a Lead" text={loadError} />
+  if (loadError) return <Message title="Send a Request" text={loadError} />
   if (business === undefined) return <Loading />
   if (business === null) {
     return <Message title="Business not found" text="That business may have closed its page." />
@@ -28,8 +28,8 @@ export default function SendLead() {
   if (user.accountType !== 'customer') {
     return (
       <Message
-        title={`Send a lead to ${business.name}`}
-        text="Leads can only be sent from a customer account. Log in as a customer to send one."
+        title={`Send a request to ${business.name}`}
+        text="Requests can only be sent from a customer account. Log in as a customer to send one."
       />
     )
   }
@@ -63,14 +63,14 @@ function LeadForm({ business, user }) {
     return (
       <section className="section">
         <div className="shell flex max-w-[620px] flex-col gap-fluid-2">
-          <h1 className="section-heading text-accent">Lead sent</h1>
+          <h1 className="section-heading text-accent">Request sent</h1>
           <p>
             {business.name} now has your details and will contact you by email or phone.
-            You&apos;ll get a message on My Leads as soon as they view it.
+            You&apos;ll get a message on My Requests as soon as they view it.
           </p>
           <div className="flex flex-wrap gap-fluid-2">
-            <Link to="/my-leads" className="btn-dark">
-              View my leads
+            <Link to="/my-requests" className="btn-dark">
+              View my requests
             </Link>
             <Link to="/marketplace" className="btn">
               Back to marketplace
@@ -85,7 +85,7 @@ function LeadForm({ business, user }) {
     <section className="section">
       <div className="shell flex max-w-[620px] flex-col gap-fluid-4">
         <div className="flex flex-col gap-1">
-          <div className="text-fluid-0 font-bold text-accent">Send a Lead</div>
+          <div className="text-fluid-0 font-bold text-accent">Send a Request</div>
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="section-heading text-accent">{business.name}</h1>
             {business.verified && <VerifiedBadge />}
@@ -96,12 +96,12 @@ function LeadForm({ business, user }) {
         <form onSubmit={handleSubmit} className="card flex flex-col gap-fluid-2">
           <p>
             Your details go straight to {business.name} so they can get in touch. Sending a
-            lead is free.
+            request is free.
           </p>
           <label className="flex flex-col gap-2">
             <span>Name</span>
             <input
-              className="field bg-white"
+              className="field bg-paper"
               name="name"
               value={form.name}
               onChange={updateField}
@@ -112,7 +112,7 @@ function LeadForm({ business, user }) {
           <label className="flex flex-col gap-2">
             <span>Email</span>
             <input
-              className="field bg-white"
+              className="field bg-paper"
               name="email"
               type="email"
               value={form.email}
@@ -124,7 +124,7 @@ function LeadForm({ business, user }) {
           <label className="flex flex-col gap-2">
             <span>Phone</span>
             <input
-              className="field bg-white"
+              className="field bg-paper"
               name="phone"
               type="tel"
               value={form.phone}
@@ -139,7 +139,7 @@ function LeadForm({ business, user }) {
           {error && <p className="text-coral">{error}</p>}
 
           <button type="submit" disabled={status === 'sending'} className="btn-dark cursor-pointer self-start disabled:opacity-60">
-            {status === 'sending' ? 'Sending…' : 'Send lead'}
+            {status === 'sending' ? 'Sending…' : 'Send request'}
           </button>
         </form>
       </div>

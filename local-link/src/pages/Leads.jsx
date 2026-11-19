@@ -5,7 +5,7 @@ import { getActiveBusinessId, setActiveBusinessId, useBusinesses } from '../data
 import { formatDate, useBusinessLeads } from '../data/leadStore.js'
 
 /*
- * Leads customers have sent to the business picked in the switcher. Opening
+ * Requests customers have sent to the business picked in the switcher. Opening
  * this page marks them viewed, which lets each customer know.
  */
 export default function Leads() {
@@ -13,7 +13,7 @@ export default function Leads() {
   const { businesses, loading } = useBusinesses()
   const [activeId, setActiveId] = useState(() => getActiveBusinessId(user.email))
 
-  if (user.accountType !== 'business') return <Navigate to="/my-leads" replace />
+  if (user.accountType !== 'business') return <Navigate to="/my-requests" replace />
   if (loading) return <Loading />
 
   const owned = businesses.filter((business) => business.owner === user.email)
@@ -28,11 +28,11 @@ export default function Leads() {
     <section className="section">
       <div className="shell flex flex-col gap-fluid-4">
         <div className="flex flex-col gap-1">
-          <div className="text-fluid-0 font-bold text-accent">Leads</div>
-          <h1 className="section-heading text-accent">{active ? active.name : 'Your leads'}</h1>
+          <div className="text-fluid-0 font-bold text-accent">Requests</div>
+          <h1 className="section-heading text-accent">{active ? active.name : 'Your requests'}</h1>
           <p>
             Customers who want to hear from you. Get in touch with them yourself by email or
-            phone. Leads are free for now.
+            phone. Requests are free for now.
           </p>
         </div>
 
@@ -45,8 +45,8 @@ export default function Leads() {
                 onClick={() => switchTo(business.id)}
                 className={`cursor-pointer border px-4 py-2 transition-colors duration-200 ${
                   business.id === active.id
-                    ? 'border-accent bg-accent text-white'
-                    : 'border-ink bg-white text-ink hover:text-coral'
+                    ? 'border-accent bg-accent text-on-accent'
+                    : 'border-ink bg-paper text-ink hover:text-coral'
                 }`}
               >
                 {business.name}
@@ -59,7 +59,7 @@ export default function Leads() {
           <LeadList key={active.id} businessId={active.id} />
         ) : (
           <div className="flex flex-col items-start gap-fluid-2">
-            <p>Set up a business first, then customers can send it leads.</p>
+            <p>Set up a business first, then customers can send it requests.</p>
             <Link to="/business" className="btn-dark">
               Go to My Business
             </Link>
@@ -73,10 +73,10 @@ export default function Leads() {
 function LeadList({ businessId }) {
   const { leads, loading, error } = useBusinessLeads(businessId)
 
-  if (loading) return <p className="text-ink/60">Loading leads…</p>
+  if (loading) return <p className="text-ink/60">Loading requests…</p>
   if (error) return <p className="text-coral">{error}</p>
   if (leads.length === 0) {
-    return <p>No leads yet. They show up here as soon as a customer sends one.</p>
+    return <p>No requests yet. They show up here as soon as a customer sends one.</p>
   }
 
   const fresh = leads.filter((lead) => !lead.viewedAt).length
@@ -84,7 +84,7 @@ function LeadList({ businessId }) {
   return (
     <div className="flex flex-col gap-fluid-2">
       <p className="text-ink/60">
-        {leads.length} {leads.length === 1 ? 'lead' : 'leads'}
+        {leads.length} {leads.length === 1 ? 'request' : 'requests'}
         {fresh > 0 && `, ${fresh} new`}
       </p>
       <div className="grid gap-fluid-2 md:grid-cols-2">

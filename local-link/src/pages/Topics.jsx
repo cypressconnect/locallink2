@@ -19,7 +19,7 @@ function businessesInTopic(businesses, topicId) {
 
 /*
  * Topics are categories of businesses. Picking one (?topic=baked-goods) lists
- * every business in it, and a customer can send any of them a lead.
+ * every business in it, and a customer can send any of them a request.
  */
 export default function Topics() {
   const [params, setParams] = useSearchParams()
@@ -44,7 +44,7 @@ export default function Topics() {
         <div className="flex flex-col gap-1">
           <div className="text-fluid-0 font-bold text-accent">Topics</div>
           <h1 className="section-heading text-accent">Browse by category</h1>
-          <p>Pick a topic to see every student business in it and send a lead to the ones you like.</p>
+          <p>Pick a topic to see every student business in it and send a request to the ones you like.</p>
         </div>
 
         {error && <p className="text-coral">{error}</p>}
@@ -142,8 +142,8 @@ function BusinessCard({ business }) {
         )}
       </div>
 
-      <Link to={`/lead/${business.id}`} className="btn min-w-0 w-full">
-        Send Lead
+      <Link to={`/request/${business.id}`} className="btn min-w-0 w-full">
+        Send Request
       </Link>
     </div>
   )

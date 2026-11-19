@@ -35,9 +35,9 @@ export default function App() {
           <Route path="/topics" element={<RequireAuth><Topics /></RequireAuth>} />
           <Route path="/business" element={<RequireAuth><BusinessHome /></RequireAuth>} />
           <Route path="/product/:productId" element={<RequireAuth><Product /></RequireAuth>} />
-          <Route path="/lead/:businessId" element={<RequireAuth><SendLead /></RequireAuth>} />
-          <Route path="/leads" element={<RequireAuth><Leads /></RequireAuth>} />
-          <Route path="/my-leads" element={<RequireAuth><MyLeads /></RequireAuth>} />
+          <Route path="/request/:businessId" element={<RequireAuth><SendLead /></RequireAuth>} />
+          <Route path="/requests" element={<RequireAuth><Leads /></RequireAuth>} />
+          <Route path="/my-requests" element={<RequireAuth><MyLeads /></RequireAuth>} />
           {/* Built in a later stage of the project. */}
           <Route path="/contact" element={<ComingSoon title="Contact" />} />
           <Route path="*" element={<ComingSoon title="Page not found" />} />

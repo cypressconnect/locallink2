@@ -18,13 +18,13 @@ const testimonials = [
   },
   {
     quote:
-      '"I started my bakery with zero customers. After joining a topic I had eleven leads in my first week."',
+      '"I started my bakery with zero customers. After joining a topic I had eleven requests in my first week."',
     name: 'Bobby Chen',
     source: 'Student Business',
   },
   {
     quote:
-      '"Leads come in with the contact details already filled in, so I can reply the same day."',
+      '"Requests come in with the contact details already filled in, so I can reply the same day."',
     name: 'Amy Patel',
     source: 'Student Business',
   },
@@ -51,9 +51,9 @@ const guides = [
       'Open the Online Marketplace to see every product. Search by name, filter by topic, or tick "Only show verified businesses".',
       'Or open Topics to browse by category and see every business in that topic.',
       'Click a product\'s picture or name to open its page and read what other customers thought of it.',
-      'Found something you like? Press Send Lead to send your name, email and phone to that business. It is free.',
+      'Found something you like? Press Send Request to send your name, email and phone to that business. It is free.',
       'Bought it already? Leave a review on the product page: pick 1 to 5 stars and add a comment. You can edit or delete it later.',
-      'Open My Leads to see the leads you have sent. Each one says when the business has viewed it.',
+      'Open My Requests to see the requests you have sent. Each one says when the business has viewed it.',
     ],
   },
   {
@@ -64,7 +64,7 @@ const guides = [
       'Press Add a product, then give it a name, price, description, picture and topic. It appears in the marketplace straight away.',
       'Search your products with the search bar, press Change photo to upload a new picture, and delete products you no longer sell.',
       'Add more businesses with "+ Add a business".',
-      'Open Leads to see customers who sent you their details, then contact them yourself. They are told when you view their lead.',
+      'Open Requests to see customers who sent you their details, then contact them yourself. They are told when you view their request.',
     ],
   },
 ]
@@ -74,8 +74,8 @@ const navGuide = [
   { label: 'Online Marketplace', text: 'Every product on the site, with search and filters. Click a product to see its reviews.' },
   { label: 'Topics', text: 'Businesses grouped by category.' },
   { label: 'My Business', text: 'Only shown to business accounts. Manage your businesses and products.' },
-  { label: 'Leads', text: 'Only shown to business accounts. Customers who sent your business their details.' },
-  { label: 'My Leads', text: 'Only shown to customers. Leads you have sent, and which ones have been viewed.' },
+  { label: 'Requests', text: 'Only shown to business accounts. Customers who sent your business their details.' },
+  { label: 'My Requests', text: 'Only shown to customers. Requests you have sent, and which ones have been viewed.' },
   { label: 'Login/Signup', text: 'Create an account or log in. You need one to see the marketplace and topics.' },
 ]
 
@@ -86,7 +86,7 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="section">
+      <section className="section hero">
         <div className="shell grid items-center gap-fluid-4 md:grid-cols-2">
           <div className="flex flex-col gap-fluid-4">
             <div className="flex flex-col gap-1">
@@ -184,7 +184,7 @@ export default function Home() {
       {/* Products */}
       <section id="products" className="section">
         <div className="shell flex flex-col gap-fluid-4">
-          <h2 className="section-heading text-center">Popular Products</h2>
+          <h2 className="section-heading text-center text-accent">Popular Products</h2>
           <div className="grid gap-fluid-2 sm:grid-cols-2 md:grid-cols-3">
             {products.slice(0, 6).map((product) => (
               <ProductCard key={product.id} product={product} />
@@ -196,7 +196,7 @@ export default function Home() {
       {/* Testimonials */}
       <section className="section">
         <div className="shell flex flex-col gap-fluid-4">
-          <h2 className="section-heading text-center">Testimonials</h2>
+          <h2 className="section-heading text-center text-accent">Testimonials</h2>
           <div className="grid gap-fluid-2 sm:grid-cols-2 md:grid-cols-3">
             {testimonials.map((testimonial) => (
               <div

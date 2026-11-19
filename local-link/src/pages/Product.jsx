@@ -47,8 +47,8 @@ export default function Product() {
             {product.description && <p>{product.description}</p>}
             {product.price && <p className="text-ink/60">{product.price}</p>}
             <div className="flex flex-wrap gap-fluid-2">
-              <Link to={`/lead/${product.businessId}`} className="btn">
-                Send Lead
+              <Link to={`/request/${product.businessId}`} className="btn">
+                Send Request
               </Link>
               <Link to="/marketplace" className="btn-dark">
                 Back to marketplace
@@ -147,7 +147,7 @@ function ReviewForm({ existing, onSave, onDelete }) {
       <label className="flex flex-col gap-2">
         <span>Comment (optional)</span>
         <textarea
-          className="field min-h-[120px] bg-white"
+          className="field min-h-[120px] bg-paper"
           value={comment}
           onChange={(event) => setComment(event.target.value)}
           maxLength={1000}

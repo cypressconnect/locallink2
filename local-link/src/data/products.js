@@ -67,5 +67,5 @@ export const productImages = [
 ]
 
 // Account that owns a couple of the seed businesses (see supabase/migrations),
-// so the business homepage, switching businesses and leads can be demoed.
+// so the business homepage, switching businesses and requests can be demoed.
 export const DEMO_BUSINESS_EMAIL = 'demo@locallink.com'

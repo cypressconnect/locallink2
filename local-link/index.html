@@ -5,6 +5,14 @@
     <link rel="icon" type="image/png" href="/assets/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Local Link</title>
+    <script>
+      // Apply the saved (or system) theme before the page paints, so dark mode doesn't flash.
+      try {
+        const saved = localStorage.getItem('locallink:theme')
+        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.classList.toggle('dark', dark)
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

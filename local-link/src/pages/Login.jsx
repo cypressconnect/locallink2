@@ -125,7 +125,7 @@ export default function Login() {
           )}
           <p>
             {isBusiness
-              ? 'Reach customers in your area and collect leads for your products.'
+              ? 'Reach customers in your area and collect requests for your products.'
               : 'Find student businesses near you and send them your details.'}
           </p>
         </div>
@@ -285,8 +285,8 @@ function TypeTab({ label, active, onClick }) {
       onClick={onClick}
       className={`cursor-pointer border px-5 py-3 transition-colors duration-200 ${
         active
-          ? 'border-accent bg-accent text-white'
-          : 'border-ink bg-white text-ink hover:text-coral'
+          ? 'border-accent bg-accent text-on-accent'
+          : 'border-ink bg-paper text-ink hover:text-coral'
       }`}
     >
       {label}
