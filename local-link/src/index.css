@@ -12,7 +12,7 @@
   --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
 
-  --color-accent: #2c4a6b;          /* muted navy - headings, links, primary button */
+  --color-accent: #2f5d46;          /* muted forest green - headings, links, primary button */
   --color-on-accent: #ffffff;       /* text on accent and coral fills */
   --color-ink: #222222;             /* body text */
   --color-surface: #fafaf8;         /* page background */
@@ -43,7 +43,7 @@
 
   html.dark {
     color-scheme: dark;
-    --color-accent: #9db7d3;
+    --color-accent: #9cc5a8;
     --color-on-accent: #161616;
     --color-ink: #e6e4df;
     --color-surface: #161616;
