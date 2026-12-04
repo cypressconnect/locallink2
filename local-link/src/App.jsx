@@ -8,6 +8,7 @@ import Marketplace from './pages/Marketplace.jsx'
 import Topics from './pages/Topics.jsx'
 import BusinessHome from './pages/BusinessHome.jsx'
 import ComingSoon from './pages/ComingSoon.jsx'
+import Contact from './pages/Contact.jsx'
 import SendLead from './pages/SendLead.jsx'
 import Leads from './pages/Leads.jsx'
 import MyLeads from './pages/MyLeads.jsx'
@@ -38,9 +39,8 @@ export default function App() {
           <Route path="/request/:businessId" element={<RequireAuth><SendLead /></RequireAuth>} />
           <Route path="/requests" element={<RequireAuth><Leads /></RequireAuth>} />
           <Route path="/my-requests" element={<RequireAuth><MyLeads /></RequireAuth>} />
-          {/* Built in a later stage of the project. */}
-          <Route path="/contact" element={<ComingSoon title="Contact" />} />
-          <Route path="*" element={<ComingSoon title="Page not found" />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<ComingSoon title="Page not found" text="That page doesn't exist." />} />
         </Routes>
       </main>
       <Footer />

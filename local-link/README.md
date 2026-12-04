@@ -27,21 +27,21 @@ then `supabase db push`.
 
 | Page | Route | Notes |
 | --- | --- | --- |
-| Homepage | `/` | Hero, popular topics, popular products, testimonials, contact form |
+| Homepage | `/` | Hero, how-it-works guide, popular topics, popular products, testimonials |
 | Login / Signup | `/login` | Toggles between customer and student business, and between log in and sign up |
 | Online Marketplace | `/marketplace` | Search, topic filters, verified-only filter, product grid |
 | Topics | `/topics` | Businesses grouped by category |
 | My Business | `/business` | Business homepage: businesses, description, product search, photo uploads |
 | Product | `/product/:productId` | Product details and reviews; customers post, edit and delete their review |
-| Send a Lead | `/lead/:businessId` | Customer sends their name, email and phone to a business (free) |
-| Leads | `/leads` | Business sees its leads; opening them marks them viewed |
-| My Leads | `/my-leads` | Customer sees their leads and a message once each is viewed |
+| Send a Request | `/request/:businessId` | Customer sends their name, email and phone to a business (free) |
+| Requests | `/requests` | Business sees its requests; opening them marks them viewed |
+| My Requests | `/my-requests` | Customer sees their requests and a message once each is viewed |
+| Contact | `/contact` | Contact email and a form that opens the visitor's email app |
 
 ## Still to build
 
-Admin system (including verifying businesses), the contact page, and paid
-leads. Unbuilt routes render the `ComingSoon` placeholder so navigation never
-breaks.
+Admin system (including verifying businesses) and paid requests. Unknown
+routes show a "Page not found" message so navigation never breaks.
 
 ## Project layout
 
@@ -51,17 +51,18 @@ src/
   auth.jsx              Supabase Auth: name and account type live in user metadata
   index.css             Tailwind theme tokens and shared component classes
   components/
-    Navbar.jsx          shows customers how many of their leads were viewed
-    Footer.jsx          includes the contact form
+    Navbar.jsx          shows customers how many of their requests were viewed
+    Footer.jsx          contact email and a link to the Contact page
     ProductCard.jsx     shared by the homepage and the marketplace
   data/
     products.js         topics and built-in product pictures
     businessStore.js    businesses and products (Supabase), photo uploads
-    leadStore.js        sending, listing and marking leads (Supabase)
+    leadStore.js        sending, listing and marking requests (Supabase)
+    site.js             the contact email address
     reviewStore.js      loading, posting, editing and deleting reviews (Supabase)
   pages/
     Home.jsx  Login.jsx  Marketplace.jsx  Topics.jsx  BusinessHome.jsx
-    Product.jsx  SendLead.jsx  Leads.jsx  MyLeads.jsx  ComingSoon.jsx
+    Product.jsx  SendLead.jsx  Leads.jsx  MyLeads.jsx  Contact.jsx  ComingSoon.jsx
 supabase/migrations/    tables, row level security, storage bucket, seed data
 ```
 

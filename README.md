@@ -4,7 +4,7 @@ Local Link is a website that connects high school student businesses with
 local customers. These steps take you from the zip file to the site running in
 your browser. You don't need to know how to code.
 
-You need an internet connection, because accounts, products, leads and reviews
+You need an internet connection, because accounts, products, requests and reviews
 are stored online.
 
 
@@ -68,13 +68,14 @@ Here are some things to try:
 - **As a customer:**
   - Browse the Online Marketplace.
   - Click a product to read and write reviews.
-  - Press **Send Lead** to send your contact details to a business.
-  - Check **My Leads**.
+  - Press **Send Request** to send your contact details to a business.
+  - Check **My Requests**.
 - **As a business:**
   - Open **My Business** to edit your description and add or delete products.
   - Search your products, and press **Change photo** on a product to upload
     a new picture.
-  - Open **Leads** to see customers who contacted you.
+  - Open **Requests** to see customers who contacted you.
+- **Anyone:** open **Contact** to email the Local Link team.
 
 
 ## If something goes wrong
